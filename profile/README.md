@@ -1,4 +1,4 @@
-<img alt="Pilcrino: your product, your voice, your blog, written" src="./assets/header.png" width="100%">
+<img alt="Pilcrino. Little helpers carry the letters of the name into place. Your product. Your voice. Your blog, researched and written." src="./assets/header.png" width="100%">
 
 # Pilcrino
 
