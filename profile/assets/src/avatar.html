@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Hanken+Grotesk:wght@500;600&display=block" rel="stylesheet">
+<style>html,body{margin:0;padding:0;overflow:hidden}svg{display:block}</style>
+<svg id="s"></svg>
+<script src="kit.js"></script><script src="common.js"></script>
+<script>
+(async()=>{await ready(500,500);const v=TIME;
+function mark(fs,cx,cy){const c=document.createElement('canvas').getContext('2d');c.font=`400 ${fs}px Newsreader`;const m=c.measureText('¶');
+ const L=m.actualBoundingBoxLeft,R=m.actualBoundingBoxRight,A=m.actualBoundingBoxAscent,D=m.actualBoundingBoxDescent;
+ const x=cx-(R-L)/2,y=cy+(A-D)/2;const tt=txt(x,y,'¶',{f:S.tf,fs,a:'start',fill:S.acc,w:400});const sw=parseFloat(QS.get('sw')||0);if(sw){tt.setAttribute('stroke',S.acc);tt.setAttribute('stroke-width',sw);tt.setAttribute('stroke-linejoin','round')}
+ return {x:x-L,y:y-A,width:L+R,height:A+D}}
+if(v==1){mark(400,250,250)}
+if(v==4){document.querySelector('#s rect').setAttribute('fill','none');document.body.style.background='transparent';mark(parseFloat(QS.get('fs')),250,250)}
+if(v==5){mark(330,250,250)}
+if(v==2){const b=mark(270,250,150);
+ const ws=1.05,w=100*ws,gy=440,bx=250-w/2,lift=b.y+b.height-6;
+ bot({x:bx,gy,s:ws,w:100,h:118,c:S.c.mint,look:[0,-.9],arms:{l:[bx+12,lift],r:[bx+w-12,lift]}});}
+if(v==3){const b=mark(300,235,300);helper('research',b.x+b.width*.6,b.y+6,.85,{look:[.6,.5]});}
+document.title='ready';})();
+</script>
